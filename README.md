@@ -1,4 +1,4 @@
-<p align="center"><a href="https://fresns.org" target="_blank"><img src="https://assets.fresns.com/images/logos/fresns.png" width="300"></a></p>
+<p align="center"><a href="https://fresns.org" target="_blank"><img src="https://assets.fresns.org/images/logos/fresns.png" width="300"></a></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Fresns-%5E3.0-orange" alt="Fresns">
@@ -20,17 +20,17 @@ Fresns is an Apache-2.0-licensed open source project with its ongoing developmen
 
 ### ThemeFrame
 
-![ThemeFrame](https://assets.fresns.com/images/wikis/previews/ThemeFrame.png)
+![ThemeFrame](https://assets.fresns.org/images/wikis/previews/ThemeFrame.png)
 
 - Fresns view framework to showcase web-side functionality and interaction flow.
-- [https://marketplace.fresns.com/clients/detail/ThemeFrame](https://marketplace.fresns.com/clients/detail/ThemeFrame)
+- [https://apps.fresns.org/detail/ThemeFrame](https://apps.fresns.org/detail/ThemeFrame)
 
 ### Moments
 
-![Moments](https://assets.fresns.com/images/wikis/previews/Moments.png)
+![Moments](https://assets.fresns.org/images/wikis/previews/Moments.png)
 
 - A minimalist theme in the form of information flow as an experience, with responsive design, adaptive to computers, tablets, mobile devices.
-- [https://marketplace.fresns.com/clients/detail/Moments](https://marketplace.fresns.com/clients/detail/Moments)
+- [https://apps.fresns.org/detail/Moments](https://apps.fresns.org/detail/Moments)
 
 ## License
 
