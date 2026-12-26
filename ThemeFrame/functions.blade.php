@@ -45,6 +45,8 @@
             <div class="row mb-4">
                 <label class="col-lg-2 col-form-label text-lg-end">{{ $lang['notificationConfig'] }}</label>
                 <div class="col-lg-10 mt-2">
+                    {{-- Submitted when no option is checked, so that the setting can be cleared --}}
+                    <input type="hidden" name="fs_theme_notifications" value="">
                     <div class="form-check form-check-inline">
                         <input class="form-check-input" type="checkbox" id="notification_systems" name="fs_theme_notifications[]" value="systems" {{ in_array('systems', $params['fs_theme_notifications']) ? 'checked' : '' }}>
                         <label class="form-check-label" for="notification_systems">{{ $lang['notification_systems'] }}</label>

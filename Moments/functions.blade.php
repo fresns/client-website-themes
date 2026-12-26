@@ -45,6 +45,8 @@
             <div class="row mb-4">
                 <label class="col-lg-2 col-form-label text-lg-end">{{ $lang['contentMarkdownConfig'] }}</label>
                 <div class="col-lg-10 mt-2">
+                    {{-- Submitted when no option is checked, so that the setting can be cleared --}}
+                    <input type="hidden" name="moments_editor_markdown" value="">
                     <div class="form-check form-check-inline">
                         <input class="form-check-input" type="checkbox" id="option_quick_publish" name="moments_editor_markdown[quickPublish]" value="1" {{ ($params['moments_editor_markdown']['quickPublish'] ?? false) ? 'checked' : '' }}>
                         <label class="form-check-label" for="option_quick_publish">{{ $lang['option_quick_publish'] }}</label>
@@ -64,6 +66,8 @@
             <div class="row mb-4">
                 <label class="col-lg-2 col-form-label text-lg-end">{{ $lang['notificationConfig'] }}</label>
                 <div class="col-lg-10 mt-2">
+                    {{-- Submitted when no option is checked, so that the setting can be cleared --}}
+                    <input type="hidden" name="moments_notifications" value="">
                     <div class="form-check form-check-inline">
                         <input class="form-check-input" type="checkbox" id="notification_systems" name="moments_notifications[]" value="systems" {{ in_array('systems', $params['moments_notifications']) ? 'checked' : '' }}>
                         <label class="form-check-label" for="notification_systems">{{ $lang['notification_systems'] }}</label>
