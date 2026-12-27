@@ -114,9 +114,9 @@
         {{-- Content --}}
         <div class="content-article text-break">
             @if ($post['isMarkdown'])
-                {!! Str::markdown(e($post['content'])) !!}
+                {!! str_replace('&amp;lt;', '&lt;', Str::markdown($post['content'], ['allow_unsafe_links' => false])) !!}
             @else
-                {!! nl2br(e($post['content'])) !!}
+                {!! nl2br($post['content']) !!}
             @endif
 
             {{-- Detail Link --}}

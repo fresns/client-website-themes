@@ -116,9 +116,9 @@
                 </div>
             @else
                 @if ($sticky['isMarkdown'])
-                    {!! Str::markdown(e($sticky['content'])) !!}
+                    {!! str_replace('&amp;lt;', '&lt;', Str::markdown($sticky['content'], ['allow_unsafe_links' => false])) !!}
                 @else
-                    {!! nl2br(e($sticky['content'])) !!}
+                    {!! nl2br($sticky['content']) !!}
                 @endif
 
                 {{-- Detail Link --}}

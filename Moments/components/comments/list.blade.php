@@ -140,9 +140,9 @@
                         </div>
                         <div class="modal-body">
                             @if ($comment['replyToComment']['isMarkdown'])
-                                {!! Str::markdown(e($comment['replyToComment']['content'])) !!}
+                                {!! str_replace('&amp;lt;', '&lt;', Str::markdown($comment['replyToComment']['content'], ['allow_unsafe_links' => false])) !!}
                             @else
-                                {!! nl2br(e($comment['replyToComment']['content'])) !!}
+                                {!! nl2br($comment['replyToComment']['content']) !!}
                             @endif
                         </div>
                     </div>
@@ -178,9 +178,9 @@
                 </div>
             @else
                 @if ($comment['isMarkdown'])
-                    {!! Str::markdown(e($comment['content'])) !!}
+                    {!! str_replace('&amp;lt;', '&lt;', Str::markdown($comment['content'], ['allow_unsafe_links' => false])) !!}
                 @else
-                    {!! nl2br(e($comment['content'])) !!}
+                    {!! nl2br($comment['content']) !!}
                 @endif
 
                 {{-- Detail Link --}}

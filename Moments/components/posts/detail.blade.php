@@ -114,19 +114,9 @@
         {{-- Content --}}
         <div class="content-article text-break">
             @if ($post['isMarkdown'])
-                @php
-                    $searchArr = [
-                        '&lt;audio class=&quot;fresns_file_audio&quot; controls preload=&quot;metadata&quot; controlsList=&quot;nodownload&quot; src=&quot;',
-                        '&quot;&gt;</audio>',
-                    ];
-                    $replaceArr = [
-                        '<audio class="fresns_file_audio" controls preload="metadata" controlsList="nodownload" src="',
-                        '"></audio>',
-                    ];
-                @endphp
-                {!! str_replace($searchArr, $replaceArr, Str::markdown(e($post['content']))) !!}
+                {!! str_replace('&amp;lt;', '&lt;', Str::markdown($post['content'], ['allow_unsafe_links' => false])) !!}
             @else
-                {!! nl2br(e($post['content'])) !!}
+                {!! nl2br($post['content']) !!}
             @endif
         </div>
     </section>
