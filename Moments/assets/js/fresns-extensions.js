@@ -68,8 +68,22 @@ $('#fresnsModal').on('show.bs.modal', function (e) {
     $(this).find('.modal-body').empty().html(inputHtml);
 });
 
+// whether a url can be opened, a url like "javascript:" would run in this page
+function isWebUrl(url) {
+    try {
+        return ['http:', 'https:'].includes(new URL(url, window.location.href).protocol);
+    } catch (error) {
+        return false;
+    }
+}
+
 // fresns extensions callback
 window.onmessage = function (event) {
+    // any website can send messages to this page, only accept the extension iframe
+    if (event.source !== $('#fresnsModal iframe')[0]?.contentWindow) {
+        return;
+    }
+
     let callbackData = FresnsCallback.decode(event.data);
 
     if (callbackData.code == 40000) {
@@ -78,7 +92,7 @@ window.onmessage = function (event) {
     }
 
     if (callbackData.code != 0) {
-        tips(callbackData.message);
+        tips($('<div>').text(callbackData.message).html());
         return;
     }
 
@@ -156,7 +170,7 @@ window.onmessage = function (event) {
         $('#fresnsModal').modal('hide');
     }
 
-    if (callbackData.action.redirectUrl) {
+    if (callbackData.action.redirectUrl && isWebUrl(callbackData.action.redirectUrl)) {
         window.location.href = callbackData.action.redirectUrl;
     }
 
